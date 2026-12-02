@@ -4,23 +4,33 @@ end
 
 return {
     {
-        "joshuablais/compline",
+        "folke/tokyonight.nvim",
         lazy = false,
         priority = 1000,
-        config = function(plugin)
-            vim.opt.rtp:append(plugin.dir .. "/nvim")
-            package.path = package.path .. ";" .. plugin.dir .. "/nvim/?.lua;" .. plugin.dir .. "/nvim/?/init.lua"
-            vim.cmd.colorscheme("compline")
+        opts = {
+            style = "night",
+            transparent = true,
+            styles = {
+                sidebars = "transparent",
+                floats = "transparent",
+            },
+        },
+        config = function(_, opts)
+            require("tokyonight").setup(opts)
+            vim.cmd.colorscheme("tokyonight")
             enable_transparency()
-        end
+        end,
     },
     {
-	"nvim-lualine/lualine.nvim",
-	dependencies = {
-	    "nvim-tree/nvim-web-devicons",
-	},
-	opts = {
-	    theme = 'auto',
-	}
+        "nvim-lualine/lualine.nvim",
+        dependencies = {
+            "nvim-tree/nvim-web-devicons",
+        },
+        opts = {
+            theme = "tokyonight",
+        },
     },
 }
+
+
+
