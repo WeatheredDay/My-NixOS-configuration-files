@@ -2,7 +2,7 @@
   description = "NixOS config pkgs from unstable";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
   };
 
@@ -17,7 +17,10 @@
     nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
       inherit system;
       specialArgs = { inherit pkgs-unstable; };
-      modules = [ ./configuration.nix ];
+      modules = [
+        { nix.settings.experimental-features = [ "nix-command" "flakes" ]; }
+        ./configuration.nix
+      ];
     };
   };
 }

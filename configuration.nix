@@ -65,6 +65,12 @@ nix.settings.experimental-features = [ "nix-command" "flakes" ];
   };
 
 
+
+programs.steam = {
+  enable = true;
+  extraPackages = [ pkgs.adwaita-icon-theme ];
+};
+
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
 
@@ -87,15 +93,11 @@ nixfmt
 tmux
 wine
 tor-browser
-vscodium
-firefox
-pkgs-unstable.osu-lazer-bin
 kitty
 pkgs-unstable.brave-origin
 blender
 qemu
 virt-manager
-steam
 obs-studio
 discord
 lua
