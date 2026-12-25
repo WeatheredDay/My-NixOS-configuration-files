@@ -64,7 +64,12 @@ nix.settings.experimental-features = [ "nix-command" "flakes" ];
     ];
   };
 
-
+services.xserver.windowManager.qtile = {
+  enable = true;
+  extraPackages = python3Packages: with python3Packages; [
+    qtile-extras
+  ];
+};
 
 programs.steam = {
   enable = true;
@@ -101,20 +106,52 @@ virt-manager
 obs-studio
 discord
 lua
+pkgs.kdePackages.kdenlive
+audacity
+openlinkhub
 pkgs-unstable.heroic
 cisco-packet-tracer_9
+rofi
 neovim
+kdePackages.dolphin
+lxtask
+#Screenshot software
+  grim          # takes the screenshot
+  slurp         # lets you select an area
+  wl-clipboard  # copies it to the clipboard
+#For setting resolution and fps on qtile wayland
+wlr-randr
+#Cybersecurity
+nmap
+nuclei
+wireshark
 #Python packages with added libraries or whatever
-(pkgs.python3.withPackages (ps: with ps; [numpy pandas matplotlib tkinter polars])) 
+(pkgs.python3.withPackages (ps: with ps; [numpy pandas matplotlib tkinter polars qtile])) 
 ];
-
-
 #nerdfont for neovim and kitty
 fonts.packages = [
 pkgs.nerd-fonts.jetbrains-mono
 ];
 
-#Enable 32bit gaming
+
+  systemd.services.openlinkhub = {
+  description = "OpenLinkHub";
+  wantedBy = [ "multi-user.target" ];
+  preStart = ''
+    for d in database static web; do
+      [ -e "$d" ] || cp -r --no-preserve=mode ${pkgs.openlinkhub}/opt/OpenLinkHub/$d .
+    done
+  '';
+  serviceConfig = {
+    StateDirectory = "openlinkhub";
+    WorkingDirectory = "/var/lib/openlinkhub";
+    ExecStart = "${pkgs.openlinkhub}/opt/OpenLinkHub/OpenLinkHub";
+    Restart = "on-failure";
+  };
+};
+
+
+#Enable 32bit
 hardware.graphics.enable32Bit = true;
 
 
